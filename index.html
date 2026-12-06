@@ -43,8 +43,8 @@ const coordinates={
   13:[12,77], 14:[88,77],
   15:[32,86]
 };
-const map=document.getElementById('map');Object.entries(coordinates).forEach(([n,[x,y]])=>{const el=document.createElement('div');el.className='table';el.id='table-'+n;el.style.setProperty('--x',x+'%');el.style.setProperty('--y',y+'%');const tableNo=Number(n);el.textContent=tableNo===3?'VIP 3':tableNo===4?'VIP 4':tableNo;el.setAttribute('aria-label',tableLabel(Number(n)));map.appendChild(el);const nameLabel=document.createElement('div');nameLabel.className='table-name';nameLabel.id='table-name-'+n;nameLabel.style.setProperty('--x',x+'%');nameLabel.style.setProperty('--y',y+'%');nameLabel.setAttribute('aria-live','polite');map.appendChild(nameLabel)});
-function tableLabel(n){return n===3?'VIP 3':n===4?'VIP 4':'โต๊ะ '+n}
+const map=document.getElementById('map');Object.entries(coordinates).forEach(([n,[x,y]])=>{const el=document.createElement('div');el.className='table';el.id='table-'+n;el.style.setProperty('--x',x+'%');el.style.setProperty('--y',y+'%');const tableNo=Number(n);el.textContent=tableNo===3?'VIP 3':tableNo===4?'VIP 4':tableNo===15?'สำรอง':tableNo;el.setAttribute('aria-label',tableLabel(Number(n)));map.appendChild(el);const nameLabel=document.createElement('div');nameLabel.className='table-name';nameLabel.id='table-name-'+n;nameLabel.style.setProperty('--x',x+'%');nameLabel.style.setProperty('--y',y+'%');nameLabel.setAttribute('aria-live','polite');map.appendChild(nameLabel)});
+function tableLabel(n){return n===3?'VIP 3':n===4?'VIP 4':n===15?'สำรอง':'โต๊ะ '+n}
 function clear(){document.querySelectorAll('.table').forEach(el=>el.classList.remove('active'));document.querySelectorAll('.table-name').forEach(el=>{el.classList.remove('visible');el.textContent=''})}
 function showGuest(g){
   clear();
